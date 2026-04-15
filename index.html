@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>TH SYSTEM | MOBILE</title>
+    <style>
+        :root { --neon: #00ff64; --bg: rgba(10, 10, 10, 0.95); }
+        * { box-sizing: border-box; font-family: 'sans-serif'; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #000; margin: 0; overflow: hidden; height: 100vh; }
+
+        /* ÍCONE FLUTUANTE */
+        #floating-icon {
+            width: 60px; height: 60px;
+            background: #111; border: 2px solid var(--neon);
+            border-radius: 50%; position: absolute;
+            top: 20%; left: 10px; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 0 15px var(--neon);
+            touch-action: none; cursor: grab;
+        }
+        #floating-icon img { width: 40px; pointer-events: none; }
+
+        /* MENU PRINCIPAL */
+        #main-menu {
+            width: 320px; background: var(--bg);
+            border: 1px solid #333; border-radius: 15px;
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); z-index: 10000;
+            display: none; flex-direction: column;
+            overflow: hidden; box-shadow: 0 0 30px rgba(0,0,0,1);
+        }
+
+        /* CABEÇALHO */
+        .header {
+            background: #151515; padding: 15px;
+            text-align: center; border-bottom: 1px solid #222;
+        }
+        .header h1 { color: var(--neon); margin: 0; font-size: 18px; text-shadow: 0 0 10px var(--neon); }
+
+        /* ABAS */
+        .tabs { display: flex; background: #111; border-bottom: 1px solid #222; }
+        .tab-btn {
+            flex: 1; padding: 10px; border: none; background: none;
+            color: #666; font-size: 12px; font-weight: bold; cursor: pointer;
+        }
+        .tab-btn.active { color: var(--neon); border-bottom: 2px solid var(--neon); }
+
+        /* CONTEÚDO */
+        .content { padding: 15px; max-height: 350px; overflow-y: auto; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* FUNÇÕES (CARDS) */
+        .func-row {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #1a1a1a; padding: 12px; border-radius: 8px;
+            margin-bottom: 8px; border: 1px solid #222;
+        }
+        .func-row span { color: #ccc; font-size: 14px; }
+
+        /* SWITCH */
+        .switch { position: relative; width: 34px; height: 18px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333; transition: .4s; border-radius: 20px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 12px; width: 12px;
+            left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--neon); }
+        input:checked + .slider:before { transform: translateX(16px); }
+
+        .btn-minimize {
+            width: 100%; padding: 12px; background: #1a1a1a;
+            color: #ff4444; border: none; font-weight: bold; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="floating-icon">
+        <span style="color:var(--neon); font-weight: bold;">TH</span>
+    </div>
+
+    <div id="main-menu">
+        <div class="header">
+            <h1>TH SYSTEM FF</h1>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'aim')">AIM</button>
+            <button class="tab-btn" onclick="openTab(event, 'visual')">VISUAL</button>
+            <button class="tab-btn" onclick="openTab(event, 'misc')">MISC</button>
+        </div>
+
+        <div class="content">
+            <div id="aim" class="tab-content active">
+                <div class="func-row"><span>AimLock (Cabeça)</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="func-row"><span>Aimbot Suave</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="func-row"><span>Ignorar Derrubados</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="func-row"><span>Tiro Mágico</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            </div>
+
+            <div id="visual" class="tab-content">
+                <div class="func-row"><span>ESP Linha</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="func-row"><span>ESP Box (3D)</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="func-row"><span>Distância Inimigo</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="func-row"><span>Alerta de Granadas</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            </div>
+
+            <div id="misc" class="tab-content">
+                <div class="func-row"><span>No Recoil (100%)</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="func-row"><span>Velocidade 2x</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="func-row"><span>Céu Preto</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="func-row"><span>Limpar Logs</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            </div>
+        </div>
+
+        <button class="btn-minimize" onclick="minimize()">MINIMIZAR MENU</button>
+    </div>
+
+    <script>
+        const icon = document.getElementById('floating-icon');
+        const menu = document.getElementById('main-menu');
+
+        // FUNÇÃO ARRASTAR ÍCONE (MOBILE)
+        let isDragging = false;
+        icon.addEventListener('touchmove', (e) => {
+            isDragging = true;
+            let touch = e.touches[0];
+            icon.style.left = (touch.clientX - 30) + 'px';
+            icon.style.top = (touch.clientY - 30) + 'px';
+        });
+
+        icon.addEventListener('touchend', () => {
+            if (!isDragging) {
+                menu.style.display = 'flex';
+                icon.style.display = 'none';
+            }
+            isDragging = false;
+        });
+
+        function minimize() {
+            menu.style.display = 'none';
+            icon.style.display = 'flex';
+        }
+
+        function openTab(evt, tabName) {
+            let content = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < content.length; i++) content[i].classList.remove("active");
+            
+            let btns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
